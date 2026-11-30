@@ -1,11 +1,11 @@
-name: RunFastAI v1.4 Android Build
+name: RunFastAI v1.5 Android Build
 
 on:
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/android.yml"
-      - "RunFastAI_v1.4_稳定性与全屏采集源码.zip"
+      - "RunFastAI_v1.5_完整项目源码包_手机上传版.zip"
 
 permissions:
   contents: read
@@ -24,16 +24,25 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extract v1.4 source
+      - name: Extract v1.5 source
         run: |
           mkdir source
-          unzip -q "RunFastAI_v1.4_稳定性与全屏采集源码.zip" -d source
+          unzip -q "RunFastAI_v1.5_完整项目源码包_手机上传版.zip" -d source
+
           SETTINGS_FILE=$(find source -name settings.gradle.kts | head -n 1)
+
           if [ -z "$SETTINGS_FILE" ]; then
             echo "找不到 settings.gradle.kts"
             exit 1
           fi
+
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
+
+          if [ ! -f "$PROJECT_DIR/app/build.gradle.kts" ]; then
+            echo "找不到 app/build.gradle.kts"
+            exit 1
+          fi
+
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
@@ -41,12 +50,12 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build APK
+      - name: Build v1.5 APK
         run: gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
 
-      - name: Upload APK
+      - name: Upload v1.5 APK
         uses: actions/upload-artifact@v4
         with:
-          name: RunFastAI-v1.4-debug-apk
+          name: RunFastAI-v1.5-debug-apk
           path: source/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
