@@ -1,11 +1,11 @@
-name: RunFastAI v1.5.1 Android Build
+name: RunFastAI v1.5.2 Android Build
 
 on:
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/android.yml"
-      - "RunFastAI_v1.5.1_自动定位候选可视化测试源码.zip"
+      - "RunFastAI_v1.5.2_悬浮窗采集排除修复源码.zip"
 
 permissions:
   contents: read
@@ -13,7 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -24,25 +23,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extract v1.5.1 source
+      - name: Extract v1.5.2 source
         run: |
           mkdir source
-          unzip -q "RunFastAI_v1.5.1_自动定位候选可视化测试源码.zip" -d source
-
+          unzip -q "RunFastAI_v1.5.2_悬浮窗采集排除修复源码.zip" -d source
           SETTINGS_FILE=$(find source -name settings.gradle.kts | head -n 1)
-
           if [ -z "$SETTINGS_FILE" ]; then
             echo "找不到 settings.gradle.kts"
             exit 1
           fi
-
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-
-          if [ ! -f "$PROJECT_DIR/app/build.gradle.kts" ]; then
-            echo "找不到 app/build.gradle.kts"
-            exit 1
-          fi
-
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
@@ -50,12 +40,12 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build v1.5.1 APK
+      - name: Build v1.5.2 APK
         run: gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
 
-      - name: Upload v1.5.1 APK
+      - name: Upload v1.5.2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: RunFastAI-v1.5.1-locator-diagnostic-apk
+          name: RunFastAI-v1.5.2-debug-apk
           path: source/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
