@@ -1,11 +1,11 @@
-name: RunFastAI v1.5.5 Independent Build
+name: RunFastAI v1.5.5 Build Fix
 
 on:
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/android.yml"
-      - "RunFastAI_v1.5.5_独立安装包名修正版源码.zip"
+      - "RunFastAI_v1.5.5_buildfix.zip"
 
 permissions:
   contents: read
@@ -13,7 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -27,7 +26,7 @@ jobs:
       - name: Extract v1.5.5 source
         run: |
           mkdir source
-          unzip -q "RunFastAI_v1.5.5_独立安装包名修正版源码.zip" -d source
+          unzip -q "RunFastAI_v1.5.5_buildfix.zip" -d source
           SETTINGS_FILE=$(find source -name settings.gradle.kts | head -n 1)
           if [ -z "$SETTINGS_FILE" ]; then
             echo "找不到 settings.gradle.kts"
@@ -47,6 +46,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RunFastAI-v1.5.5-independent-debug-apk
+          name: RunFastAI-v1.5.5-buildfix-apk
           path: source/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
