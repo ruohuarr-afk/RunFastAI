@@ -26,7 +26,7 @@ jobs:
       - name: Extract v1.5.6 source
         run: |
           mkdir source
-          unzip -q "RunFastAI_v1.5.6_overlayfix_版本文字修正版.zip" -d source
+          unzip -q "RunFastAI_v1.5.6_截图透明修复源码.zip" -d source
           SETTINGS_FILE=$(find source -name settings.gradle.kts | head -n 1)
           if [ -z "$SETTINGS_FILE" ]; then
             echo "找不到 settings.gradle.kts"
