@@ -1,11 +1,11 @@
-name: RunFastAI v1.5.5 Build Fix
+name: RunFastAI v1.5.6 Android Build
 
 on:
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/android.yml"
-      - "RunFastAI_v1.5.5_buildfix.zip"
+      - "RunFastAI_v1.5.6_overlayfix.zip"
 
 permissions:
   contents: read
@@ -23,10 +23,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extract v1.5.5 source
+      - name: Extract v1.5.6 source
         run: |
           mkdir source
-          unzip -q "RunFastAI_v1.5.5_buildfix.zip" -d source
+          unzip -q "RunFastAI_v1.5.6_overlayfix.zip" -d source
           SETTINGS_FILE=$(find source -name settings.gradle.kts | head -n 1)
           if [ -z "$SETTINGS_FILE" ]; then
             echo "找不到 settings.gradle.kts"
@@ -46,6 +46,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RunFastAI-v1.5.5-buildfix-apk
+          name: RunFastAI-v1.5.6-overlayfix-apk
           path: source/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
