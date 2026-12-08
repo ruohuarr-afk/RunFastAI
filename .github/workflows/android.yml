@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/android.yml"
-      - "RunFastAI_v1.5.8_悬浮窗隔离采集修正版源码.zip"
+      - "RunFastAI_v1.5.8_版本标识与注释修正版源码.zip"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
 
       - name: Extract source code
         run: |
-          unzip -q "RunFastAI_v1.5.8_悬浮窗隔离采集修正版源码.zip" -d source
+          unzip -q "RunFastAI_v1.5.8_版本标识与注释修正版源码.zip" -d source
 
       - name: Build debug APK
         run: |
@@ -40,6 +40,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RunFastAI-v1.5.8-debug-apk
+          name: RunFastAI-v1.5.8-fixed-debug-apk
           path: source/RunFastAI_v157/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
