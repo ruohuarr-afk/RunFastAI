@@ -1,11 +1,11 @@
-name: RunFastAI v1.5.7 Android Build
+name: RunFastAI v1.5.8 Android Build
 
 on:
-  workflow_dispatch:
   push:
     paths:
       - ".github/workflows/android.yml"
-      - "RunFastAI_v1.5.7_版本显示修正版源码.zip"
+      - "RunFastAI_v1.5.8_悬浮窗隔离采集修正版源码.zip"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,8 +13,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -23,29 +24,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extract v1.5.7 source
-        run: |
-          mkdir source
-          unzip -q "RunFastAI_v1.5.7_版本显示修正版源码.zip" -d source
-          SETTINGS_FILE=$(find source -name settings.gradle.kts | head -n 1)
-          if [ -z "$SETTINGS_FILE" ]; then
-            echo "找不到 settings.gradle.kts"
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
-      - name: Build APK
-        run: gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
+      - name: Extract source code
+        run: |
+          unzip -q "RunFastAI_v1.5.8_悬浮窗隔离采集修正版源码.zip" -d source
+
+      - name: Build debug APK
+        run: |
+          gradle -p source/RunFastAI_v157 assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RunFastAI-v1.5.7-debug-apk
-          path: source/**/app/build/outputs/apk/debug/*.apk
+          name: RunFastAI-v1.5.8-debug-apk
+          path: source/RunFastAI_v157/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
